@@ -1,4 +1,9 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { StoreService } from '../../../services/store.service';
 import { Subscription } from 'rxjs';
 
@@ -6,6 +11,7 @@ import { Subscription } from 'rxjs';
   standalone: false,
   selector: 'app-logo',
   templateUrl: './logo.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./logo.component.scss'],
 })
 export class LogoComponent implements OnDestroy {
@@ -29,12 +35,12 @@ export class LogoComponent implements OnDestroy {
     this.scrolledSubscription = this.storeService.readIsScrolled$.subscribe(
       (value) => {
         this.overlayOpacity = value ? 1 : 0;
-      }
+      },
     );
     this.homePageSubscription = this.storeService.readIsHomePage$.subscribe(
       (value) => {
         this.isHomePage = value;
-      }
+      },
     );
   }
 

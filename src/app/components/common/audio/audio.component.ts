@@ -1,9 +1,15 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
   standalone: false,
   selector: 'app-audio',
   templateUrl: './audio.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./audio.component.scss'],
 })
 export class AudioComponent implements OnChanges {
@@ -27,6 +33,6 @@ export class AudioComponent implements OnChanges {
 
   handleAudio() {
     if (this.audioEnabled) this.audio.play();
-    else this.audio.pause()
+    else this.audio.pause();
   }
 }

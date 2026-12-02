@@ -1,4 +1,9 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { SortOptions } from '../../../models/enums/sort-options';
 import { InterfaceFactoryService } from '../../../services/interface-factory.service';
 
@@ -6,6 +11,7 @@ import { InterfaceFactoryService } from '../../../services/interface-factory.ser
   standalone: false,
   selector: 'app-sorter',
   templateUrl: './sorter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./sorter.component.scss'],
 })
 export class SorterComponent {

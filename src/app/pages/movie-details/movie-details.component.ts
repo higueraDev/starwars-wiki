@@ -1,4 +1,9 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Film } from '../../models/entities/film';
 import { FilmsService } from '../../services/films.service';
@@ -13,6 +18,7 @@ import { Character } from '../../models/entities/character';
   standalone: false,
   selector: 'app-movie-details',
   templateUrl: './movie-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./movie-details.component.scss'],
 })
 export class MovieDetailsComponent implements OnInit, OnDestroy {
@@ -30,7 +36,7 @@ export class MovieDetailsComponent implements OnInit, OnDestroy {
     private filmsService: FilmsService,
     private interfaceFactoryService: InterfaceFactoryService,
     private storeService: StoreService,
-    private charactersService: CharactersService
+    private charactersService: CharactersService,
   ) {}
 
   ngOnInit(): void {
@@ -62,7 +68,7 @@ export class MovieDetailsComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         const isOneFilm = this.interfaceFactoryService.checkInterface<FilmDto>(
           data,
-          'episode_id'
+          'episode_id',
         );
 
         if (isOneFilm && data) {

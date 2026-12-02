@@ -1,4 +1,12 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  ViewChild,
+  ElementRef,
+  AfterViewInit,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { HeroComponent } from '../../components/home/hero/hero.component';
 import { StoreService } from '../../services/store.service';
 
@@ -6,6 +14,7 @@ import { StoreService } from '../../services/store.service';
   standalone: false,
   selector: 'app-home',
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent implements AfterViewInit, OnDestroy, OnInit {
@@ -30,7 +39,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy, OnInit {
     this.getHomeElement();
     this.getHeroHeight();
     if (this.returnToHero) {
-      this.returnAnimationFrame = requestAnimationFrame(() => this.animateHeroReturn());
+      this.returnAnimationFrame = requestAnimationFrame(() =>
+        this.animateHeroReturn(),
+      );
     }
   }
 
@@ -39,7 +50,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy, OnInit {
     let startTime: number | null = null;
     const step = (now: number) => {
       if (startTime === null) startTime = now;
-      this.heroTransitionProgress = 1 - Math.min((now - startTime) / duration, 1);
+      this.heroTransitionProgress =
+        1 - Math.min((now - startTime) / duration, 1);
       if (this.heroTransitionProgress > 0) {
         this.returnAnimationFrame = requestAnimationFrame(step);
       } else {
@@ -71,18 +83,24 @@ export class HomeComponent implements AfterViewInit, OnDestroy, OnInit {
       this.returnToHero = false;
     }
     const transitionDistance = Math.max(this.heroHeight / 2 - 38, 1);
-    this.heroTransitionProgress = Math.min(this.homePosition / transitionDistance, 1);
+    this.heroTransitionProgress = Math.min(
+      this.homePosition / transitionDistance,
+      1,
+    );
     this.storeService.setScrolled(this.homePosition > 0);
   }
 
   ngOnDestroy(): void {
-    if (this.returnAnimationFrame !== null) cancelAnimationFrame(this.returnAnimationFrame);
+    if (this.returnAnimationFrame !== null)
+      cancelAnimationFrame(this.returnAnimationFrame);
     this.storeService.setIsHomePage(false);
   }
 
   onScrollButtonClick() {
     this.getHeroHeight();
-    this.scrollToSection(this.heroTransitionProgress > 0.95 ? 0 : this.heroHeight);
+    this.scrollToSection(
+      this.heroTransitionProgress > 0.95 ? 0 : this.heroHeight,
+    );
   }
 
   scrollToSection(newSectionPosition: number) {
