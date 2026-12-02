@@ -1,4 +1,10 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Route, Router } from '@angular/router';
 import { Film } from '../../../models/entities/film';
 import { StoreService } from '../../../services/store.service';
@@ -7,6 +13,7 @@ import { StoreService } from '../../../services/store.service';
   standalone: false,
   selector: 'app-film',
   templateUrl: './film.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./film.component.scss'],
 })
 export class FilmComponent implements OnChanges {
@@ -14,7 +21,10 @@ export class FilmComponent implements OnChanges {
   public image: string = '';
   public filmNumber: string = '';
 
-  constructor(private storeService: StoreService, private router: Router) {}
+  constructor(
+    private storeService: StoreService,
+    private router: Router,
+  ) {}
 
   ngOnChanges() {
     if (this.image === '' && this.film.episode_id)

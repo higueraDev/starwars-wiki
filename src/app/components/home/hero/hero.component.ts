@@ -1,11 +1,22 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnDestroy, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnDestroy,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { StoreService } from '../../../services/store.service';
 
 @Component({
   standalone: false,
   selector: 'app-hero',
   templateUrl: './hero.component.html',
-  styleUrls: ['./hero.component.scss']
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./hero.component.scss'],
 })
 export class HeroComponent implements OnDestroy {
   @ViewChild('heroSection') heroSection!: ElementRef<HTMLElement>;
@@ -55,7 +66,11 @@ export class HeroComponent implements OnDestroy {
 
   get titleFontSize(): number {
     const diameter = Math.min(this.viewportWidth * 0.72, 760);
-    const fullSize = Math.min(Math.max(this.viewportWidth * 0.09, 43.2), 120, diameter / 7);
+    const fullSize = Math.min(
+      Math.max(this.viewportWidth * 0.09, 43.2),
+      120,
+      diameter / 7,
+    );
     return fullSize + (12.3 - fullSize) * this.easedProgress;
   }
 
@@ -89,7 +104,10 @@ export class HeroComponent implements OnDestroy {
   }
 
   onBrandHover(event: PointerEvent, active: boolean): void {
-    if (event.pointerType !== 'mouse' || !window.matchMedia('(any-hover: hover)').matches) {
+    if (
+      event.pointerType !== 'mouse' ||
+      !window.matchMedia('(any-hover: hover)').matches
+    ) {
       return;
     }
     this.brandHovered = active;

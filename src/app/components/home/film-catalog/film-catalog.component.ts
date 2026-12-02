@@ -4,6 +4,7 @@ import {
   OnDestroy,
   OnInit,
   ViewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { Film } from '../../../models/entities/film';
 import { SortOptions } from '../../../models/enums/sort-options';
@@ -17,6 +18,7 @@ import { Subscription } from 'rxjs';
   standalone: false,
   selector: 'app-film-catalog',
   templateUrl: './film-catalog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./film-catalog.component.scss'],
 })
 export class FilmCatalogComponent implements OnInit, OnDestroy {
@@ -30,7 +32,7 @@ export class FilmCatalogComponent implements OnInit, OnDestroy {
   constructor(
     private filmsService: FilmsService,
     private interfaceFactoryService: InterfaceFactoryService,
-    private storeService: StoreService
+    private storeService: StoreService,
   ) {}
 
   ngOnInit() {
@@ -57,8 +59,8 @@ export class FilmCatalogComponent implements OnInit, OnDestroy {
           ? a.episode_id - b.episode_id
           : b.episode_id - a.episode_id
         : isAsc
-        ? convertTime(a.release_date) - convertTime(b.release_date)
-        : convertTime(b.release_date) - convertTime(a.release_date)
+          ? convertTime(a.release_date) - convertTime(b.release_date)
+          : convertTime(b.release_date) - convertTime(a.release_date),
     );
   }
 
@@ -66,7 +68,7 @@ export class FilmCatalogComponent implements OnInit, OnDestroy {
     this.filmsSubscription = this.filmsService.getFilms().subscribe((data) => {
       const allFilms = this.interfaceFactoryService.checkInterface<FilmsDto>(
         data,
-        'results'
+        'results',
       );
       if (allFilms)
         if (data.results.length > 0) {

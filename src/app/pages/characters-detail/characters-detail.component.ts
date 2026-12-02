@@ -1,4 +1,10 @@
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Character } from '../../models/entities/character';
 import { Subscription } from 'rxjs';
 import { FilmsService } from '../../services/films.service';
@@ -12,6 +18,7 @@ import { Planet } from '../../models/entities/Planet';
   standalone: false,
   selector: 'app-characters-detail',
   templateUrl: './characters-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./characters-detail.component.scss'],
 })
 export class CharactersDetailComponent {
@@ -35,7 +42,7 @@ export class CharactersDetailComponent {
     private route: ActivatedRoute,
     private filmsService: FilmsService,
     private storeService: StoreService,
-    private planetsService: PlanetsService
+    private planetsService: PlanetsService,
   ) {}
 
   ngOnInit(): void {
@@ -56,7 +63,7 @@ export class CharactersDetailComponent {
     if (this.image === '' && this.characterName)
       this.image = `./assets/images/characters/CHA_${this.characterName.replace(
         ' ',
-        '_'
+        '_',
       )}.jpg`;
   }
 
@@ -116,11 +123,21 @@ export class CharactersDetailComponent {
       const panelBounds = panel.getBoundingClientRect();
       const gap = 10;
       const spaceBelow = window.innerHeight - triggerBounds.bottom;
-      const preferredTop = spaceBelow >= panelBounds.height + gap
-        ? triggerBounds.bottom + gap
-        : triggerBounds.top - panelBounds.height - gap;
-      this.planetPanelTop = Math.max(12, Math.min(preferredTop, window.innerHeight - panelBounds.height - 12));
-      this.planetPanelLeft = Math.max(12, Math.min(triggerBounds.left, window.innerWidth - panelBounds.width - 12));
+      const preferredTop =
+        spaceBelow >= panelBounds.height + gap
+          ? triggerBounds.bottom + gap
+          : triggerBounds.top - panelBounds.height - gap;
+      this.planetPanelTop = Math.max(
+        12,
+        Math.min(preferredTop, window.innerHeight - panelBounds.height - 12),
+      );
+      this.planetPanelLeft = Math.max(
+        12,
+        Math.min(
+          triggerBounds.left,
+          window.innerWidth - panelBounds.width - 12,
+        ),
+      );
     });
   }
 
@@ -132,7 +149,11 @@ export class CharactersDetailComponent {
   onOutsidePointerDown(event: PointerEvent): void {
     if (!this.showPlanet) return;
     const target = event.target as Node;
-    if (this.planetTrigger?.nativeElement.contains(target) || this.planetPanel?.nativeElement.contains(target)) return;
+    if (
+      this.planetTrigger?.nativeElement.contains(target) ||
+      this.planetPanel?.nativeElement.contains(target)
+    )
+      return;
     this.showPlanet = false;
   }
 
@@ -140,7 +161,11 @@ export class CharactersDetailComponent {
   onFocusOutside(event: FocusEvent): void {
     if (!this.showPlanet) return;
     const target = event.target as Node;
-    if (this.planetTrigger?.nativeElement.contains(target) || this.planetPanel?.nativeElement.contains(target)) return;
+    if (
+      this.planetTrigger?.nativeElement.contains(target) ||
+      this.planetPanel?.nativeElement.contains(target)
+    )
+      return;
     this.showPlanet = false;
   }
 
